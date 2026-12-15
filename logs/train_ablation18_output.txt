@@ -1,0 +1,301 @@
+==========================================================================
+THESIS EXPERIMENT RE-RUN (v3.3.1 - ANTI-CIRCULARITY & ANTI-LEAKAGE)
+==========================================================================
+  Data directory   : C:\EXP004\output_merged_85
+  Output directory : C:\EXP004\output_merged_85\ml_manual_ablation18
+  Label mode       : manual
+  Feature set      : ablation18 (18 features)
+  Features         : ['CBO_PDepend', 'Ca_PDepend', 'Ce_PDepend', 'DIT_PDepend', 'NOC_PDepend', 'NOM_PDepend', 'LOC_PDepend', 'LCOM_PhpMetrics', 'Ca', 'Ce', 'TotalCoupling', 'Instability', 'DIT_Observed', 'NOC_Observed', 'LOC', 'LLOC', 'Halstead_Volume', 'MI']
+  Random state     : 42
+  Bootstrap N      : 1000
+  alpha raw / Bonf.: 0.05 / 0.0028
+  SHAP available   : True
+
+==========================================================================
+STEP 1 - Data Loading, Strict Schema Join & Leakage Verification (s3.2)
+==========================================================================
+Loaded ck_features.csv : 22,795 rows across 77 projects
+Inner-joined with ck_labels.csv : 517 manually labeled classes
+
+Incomplete feature rows excluded (no zero-imputation):
+CBO_PDepend    53
+Ca_PDepend     53
+Ce_PDepend     53
+DIT_PDepend    53
+NOC_PDepend    53
+NOM_PDepend    53
+LOC_PDepend    53
+
+Label source distribution:
+LabelSource
+LLM-Expert-HighConf        447
+Human-Verified              16
+LLM-Expert-ReviewNeeded      1
+
+Final modeling dataset : 464 classes across 61 projects
+  God Class     (1) :     40 (8.62%)
+  Non-God Class (0) :    424 (91.38%)
+
+==========================================================================
+STEP 2 - EDA + Mann-Whitney U + Effect Sizes + Bonferroni (s3.3)
+==========================================================================
+  (Computed strictly on train partition: n=165 classes)
+
+Feature means by label (Train Set):
+       CBO_PDepend  Ca_PDepend  Ce_PDepend  DIT_PDepend  NOC_PDepend  NOM_PDepend  LOC_PDepend  LCOM_PhpMetrics    Ca     Ce  TotalCoupling  Instability  DIT_Observed  NOC_Observed     LOC    LLOC  Halstead_Volume     MI
+Label                                                                                                                                                                                                                       
+0             4.86        2.47        4.86         0.99         0.19        10.96       227.66             3.59  1.40   4.44           5.84         0.72          0.31          0.20  174.38  121.94          1710.31  74.47
+1            11.88        4.62       11.88         0.62         2.25        30.88       723.00             6.00  5.25  10.00          15.25         0.70          0.25          2.38  606.12  395.38          6061.47  47.34
+
+Mann-Whitney U tests (alpha_raw=0.05, alpha_Bonferroni=0.0028):
+
+  Metric                 U-stat       p-value   Sig(raw)   Sig(Bonf)     r_rb   Cliffs_d      Effect
+  ---------------------------------------------------------------------------------------------
+  CBO_PDepend             878.5    5.6404e-02         No          No  -0.3989     0.3989      medium
+  Ca_PDepend              835.0    1.0036e-01         No          No  -0.3296     0.3296       small
+  Ce_PDepend              878.5    5.6404e-02         No          No  -0.3989     0.3989      medium
+  DIT_PDepend             576.0    6.6838e-01         No          No   0.0828    -0.0828  negligible
+  NOC_PDepend             671.5    4.5055e-01         No          No  -0.0693     0.0693  negligible
+  NOM_PDepend            1122.5    1.7223e-04        Yes         Yes  -0.7874     0.7874       large
+  LOC_PDepend            1171.0    3.8539e-05        Yes         Yes  -0.8646     0.8646       large
+  LCOM_PhpMetrics         745.5    3.5878e-01         No          No  -0.1871     0.1871       small
+  Ca                      915.5    1.8305e-02        Yes          No  -0.4578     0.4578      medium
+  Ce                      899.5    3.8723e-02        Yes          No  -0.4323     0.4323      medium
+  TotalCoupling           985.5    6.5696e-03        Yes          No  -0.5693     0.5693       large
+  Instability             537.0    4.7595e-01         No          No   0.1449    -0.1449  negligible
+  DIT_Observed            640.0    9.0349e-01         No          No  -0.0191     0.0191  negligible
+  NOC_Observed            747.0    4.5833e-02        Yes          No  -0.1895     0.1895       small
+  LOC                    1197.0    1.6075e-05        Yes         Yes  -0.9061     0.9061       large
+  LLOC                   1178.0    3.0551e-05        Yes         Yes  -0.8758     0.8758       large
+  Halstead_Volume        1105.0    2.9980e-04        Yes         Yes  -0.7596     0.7596       large
+  MI                      256.0    4.8240e-03        Yes          No   0.5924    -0.5924       large
+
+  Discriminative (p < 0.05)         : ['NOM_PDepend', 'LOC_PDepend', 'Ca', 'Ce', 'TotalCoupling', 'NOC_Observed', 'LOC', 'LLOC', 'Halstead_Volume', 'MI']
+  Discriminative (Bonferroni-corrected) : ['NOM_PDepend', 'LOC_PDepend', 'LOC', 'LLOC', 'Halstead_Volume']
+  Saved: mannwhitney_discriminability.csv, feature_distributions.png, feature_correlation.png
+
+==========================================================================
+STEP 3 - Owner-Disjoint Train / Val / Test Split Verification (s3.4)
+==========================================================================
+  [VERIFIED] Zero repository AND zero GitHub owner overlap across train/val/test.
+  Train  :    165 classes | 26 projects | God Class:     8 (4.8%)
+  Val    :    149 classes | 18 projects | God Class:    10 (6.7%)
+  Test   :    150 classes | 17 projects | God Class:    22 (14.7%)
+
+==========================================================================
+STEP 4 - Leak-Free Pipeline: StandardScaler -> SMOTE -> RF + OOB (s3.3, s3.4)
+==========================================================================
+  1. StandardScaler   - Z-score normalization (fit inside training folds only)
+  2. SMOTE            - minority oversampling in training folds only (k_neighbors=5)
+  3. RandomForest     - classifier with OOB scoring
+  4. Group Splitter   - StratifiedGroupKFold (n_splits=5, grouped by Project)
+
+==========================================================================
+STEP 5 - Group-Aware Hyperparameter Tuning (GridSearchCV, macro-F1, s3.4)
+==========================================================================
+Grid: 54 combinations x 5 repository-disjoint folds
+
+Fitting 5 folds for each of 54 candidates, totalling 270 fits
+
+Best parameters found:
+  rf__class_weight: balanced
+  rf__max_depth: None
+  rf__min_samples_leaf: 5
+  rf__n_estimators: 100
+Best group-CV macro-F1: 0.6555
+  OOB Score: 0.9586 (sanity check vs group-CV)
+  Saved: gridsearch_results.csv
+
+==========================================================================
+STEP 6 - Group-Aware Learning Curve Analysis (s3.4, s5.5)
+==========================================================================
+  Final group-CV F1: 0.6555 +/- 0.1966
+  Delta last two points: 0.0000 -> PLATEAU
+  Saved: learning_curve.csv, learning_curve.png
+
+==========================================================================
+STEP 7 - Probability Calibration (Isotonic) & Val Threshold Selection (s3.5)
+==========================================================================
+  Calibration method : sigmoid (5-fold group CV on train)
+  Val Uncalibrated   - ECE: 0.0767  Brier: 0.0741
+  Val Calibrated     - ECE: 0.0060  Brier: 0.0596
+  Val-selected optimal threshold : 0.50 (Val F1_macro = 0.6565)
+  Saved: calibration_reliability.png, threshold_analysis_val.csv
+
+==========================================================================
+STEP 8 - Group-Aware Stratified CV (Train) + Val Split Metrics (s3.5)
+==========================================================================
+
+7-Fold StratifiedGroupKFold Results on Train (mean +/- std):
+  Metric            Mean       Std       Min       Max
+  -------------------------------------------------------
+  f1              0.6190    0.2035    0.4500    1.0000
+  precision       0.6075    0.1895    0.4524    1.0000
+  recall          0.6755    0.2585    0.4286    1.0000
+  roc_auc         0.8729    0.0985    0.7143    1.0000
+  mcc             0.2661    0.4187   -0.0952    1.0000
+  pr_auc          0.4561    0.3482    0.1429    1.0000
+  Saved: cv_results.csv, val_metrics.csv, cv_boxplots.png
+
+==========================================================================
+STEP 9 - Final Evaluation on Held-Out Test Set + Bootstrap 95% CIs (s3.5)
+==========================================================================
+
+Using Val-selected threshold = 0.50 (default 0.50 F1_macro = 0.5744)
+Computing instance & project-cluster bootstrap 95% CIs (1,000 resamples)...
+
+Held-Out Test Set Metrics (19 Owner-Disjoint Projects):
+  Metric                Point         Instance 95% CI          Cluster 95% CI
+  ----------------------------------------------------------------------------
+  F1 (macro, tuned)    0.5744  [0.4663, 0.6763]      [0.4539, 0.6764]
+  Precision (macro)    0.6171  [0.4615, 0.7838]
+  Recall (macro)       0.5636  [0.4809, 0.6489]
+  ROC-AUC              0.8194  [0.7273, 0.8971]      [0.7361, 0.8875]
+  PR-AUC               0.3773  [0.2383, 0.6031]
+  MCC                  0.1725  [-0.0572, 0.3833]
+
+  F1 (macro, t=0.50): 0.5744
+  Cohen's Kappa     : 0.1603
+  Test ECE (uncal.) : 0.1017 | Brier: 0.1244
+  Test ECE (calib.) : 0.0828 | Brier: 0.1264
+
+Classification Report (Held-Out Test Split):
+               precision    recall  f1-score   support
+
+Non-God Class     0.8705    0.9453    0.9064       128
+    God Class     0.3636    0.1818    0.2424        22
+
+     accuracy                         0.8333       150
+    macro avg     0.6171    0.5636    0.5744       150
+ weighted avg     0.7962    0.8333    0.8090       150
+
+Confusion Matrix: TN=121  FP=7  FN=18  TP=4
+  Saved: test_metrics.csv, roc_curve.png, pr_curve.png, confusion_matrix.png
+
+==========================================================================
+STEP 10 - McNemar's Test vs PHPMD Rule Baseline + Cohen's g + FP/FN (s3.5)
+==========================================================================
+
+McNemar's Test (exact binomial, alpha = 0.05):
+  Discordant pairs (b+c) : 9
+  RF wins  (b)           : 4
+  PHPMD wins (c)         : 5
+  Discordant ratio b:c   : 4:5 (44.4% RF wins)
+  Exact p-value          : 1.0000e+00
+  Cohen's g              : 0.0556
+  Decision: FAIL TO REJECT H0
+
+Comparison on same held-out test set:
+  Metric             RF     PHPMD     Delta
+  F1 (macro)     0.5744    0.4947   +0.0797
+  MCC            0.1725    0.0483   +0.1242
+
+  FP: 7 (Non-God flagged as God)
+  FN: 18 (God Class missed)
+  Top FP projects: {'aimeos__aimeos-core': 2, 'symfony__console': 2, 'Ctrlpanel-gg__panel': 1, 'lucatume__wp-browser': 1, 'mybb__mybb': 1}
+  Saved: mcnemar_test.csv, fp_fn_error_analysis.csv
+
+==========================================================================
+STEP 11 - Feature Importance: MDI + Permutation Cross-Check (s4.5.1)
+==========================================================================
+
+  Feature                MDI      Perm   Rank_MDI   Rank_Perm
+  ---------------------------------------------------------------
+  LOC                 0.2436    0.0746          1           1
+  LOC_PDepend         0.1905    0.0627          2           2
+  NOM_PDepend         0.1484    0.0393          3           4
+  LLOC                0.1448    0.0574          4           3
+  Halstead_Volume     0.0585    0.0000          5          12
+  Ca                  0.0396   -0.0112          6          17
+  MI                  0.0322    0.0000          7          12
+  DIT_PDepend         0.0308   -0.0006          8          15
+  Ca_PDepend          0.0294    0.0006          9           9
+  LCOM_PhpMetrics     0.0156    0.0000         10          12
+  TotalCoupling       0.0147    0.0007         11           8
+  Ce_PDepend          0.0112    0.0034         12           5
+  CBO_PDepend         0.0103   -0.0083         13          16
+  Instability         0.0089    0.0019         14           7
+  Ce                  0.0077    0.0032         15           6
+  DIT_Observed        0.0072   -0.0212         16          18
+  NOC_Observed        0.0049    0.0002         17          10
+  NOC_PDepend         0.0016    0.0000         18          12
+  Saved: feature_importance.csv, feature_importance.png
+
+==========================================================================
+STEP 12 - SHAP TreeExplainer (s3.4, s4.5)
+==========================================================================
+  Computing SHAP TreeExplainer values...
+  Base rate (expected_value): 0.4980
+  Saved SHAP plots and 11 waterfall explanations to C:\EXP004\output_merged_85\ml_manual_ablation18\shap/
+
+==========================================================================
+STEP 13 - Sensitivity Analysis: Label Source & Feature-Set Ablation (s3.2.2)
+==========================================================================
+  Dimension           Condition  N_train  N_test  F1_macro  ROC_AUC    MCC
+ FeatureSet               core7      165     150    0.5633   0.8129 0.1402
+ FeatureSet              full21      165     150    0.5688   0.8150 0.1556
+ FeatureSet          ablation18      165     150    0.5744   0.8194 0.1725
+LabelSource LLM-Expert-HighConf      163     149    0.5500   0.8586 0.1226
+  Saved: sensitivity_analysis.csv
+
+==========================================================================
+STEP 14 - Per-Project Generalization Analysis on Held-Out Test Repos (s4.7)
+==========================================================================
+
+Project                              N   GC   Prev    Prec     Rec      F1     MCC
+  ----------------------------------------------------------------------------------
+  NeoRazorX__facturascripts         40    7  0.175  1.0000  0.4286  0.6000  0.6183
+  webreinvent__vaahcms               8    7  0.875  1.0000  0.1429  0.2500  0.1429
+  BookStackApp__BookStack           16    2  0.125  0.0000  0.0000  0.0000  0.0000
+  aimeos__aimeos-core               13    0  0.000  0.0000  0.0000  0.0000     N/A
+  symfony__console                  13    0  0.000  0.0000  0.0000  0.0000     N/A
+  andrewdwallo__erpsaas             11    2  0.182  0.0000  0.0000  0.0000  0.0000
+  cycle__orm                        10    0  0.000  0.0000  0.0000  0.0000     N/A
+  genkgo__mail                       9    1  0.111  0.0000  0.0000  0.0000  0.0000
+  academico-sis__academico           8    2  0.250  0.0000  0.0000  0.0000  0.0000
+  Ctrlpanel-gg__panel                5    1  0.200  0.0000  0.0000  0.0000 -0.2500
+  oroinc__crm                        5    0  0.000  0.0000  0.0000  0.0000     N/A
+  nafiesl__free-pmo                  3    0  0.000  0.0000  0.0000  0.0000     N/A
+  milwad-dev__laravel-validate       2    0  0.000  0.0000  0.0000  0.0000     N/A
+  mybb__mybb                         2    0  0.000  0.0000  0.0000  0.0000     N/A
+  nunomaduro__phpinsights            2    0  0.000  0.0000  0.0000  0.0000     N/A
+  spiral__framework                  2    0  0.000  0.0000  0.0000  0.0000     N/A
+  lucatume__wp-browser               1    0  0.000  0.0000  0.0000  0.0000     N/A
+  Saved: per_project_metrics.csv, per_project_f1.png
+
+==========================================================================
+STEP 15 - Model Persistence + Reproducibility Manifest
+==========================================================================
+  Saved: godclass_rf_pipeline.joblib, godclass_rf_calibrated.joblib, reproducibility_manifest.json
+
+==========================================================================
+FINAL SUMMARY
+==========================================================================
+
+Dataset (Owner-Disjoint v3.3.1 | Mode: manual)
+  Total classes    : 464 across 61 projects
+  God Classes      : 40 (8.62%)
+  Train / Val / Test : 165 / 149 / 150 classes
+  Features (ablation18) : CBO_PDepend, Ca_PDepend, Ce_PDepend, DIT_PDepend, NOC_PDepend, NOM_PDepend, LOC_PDepend, LCOM_PhpMetrics, Ca, Ce, TotalCoupling, Instability, DIT_Observed, NOC_Observed, LOC, LLOC, Halstead_Volume, MI
+
+Discriminability on Train (Mann-Whitney U, s3.3)
+  Significant (raw alpha=0.05)         : ['NOM_PDepend', 'LOC_PDepend', 'Ca', 'Ce', 'TotalCoupling', 'NOC_Observed', 'LOC', 'LLOC', 'Halstead_Volume', 'MI']
+  Significant (Bonferroni alpha=0.0028): ['NOM_PDepend', 'LOC_PDepend', 'LOC', 'LLOC', 'Halstead_Volume']
+
+Held-Out Test Set Performance (19 Unseen Repositories, s3.5)
+  Val-Tuned Threshold : 0.50 (Default 0.50 F1_macro = 0.5744)
+  F1 (macro)          : 0.5744  Instance 95% CI [0.4663, 0.6763] | Cluster 95% CI [0.4539, 0.6764]
+  ROC-AUC             : 0.8194  Instance 95% CI [0.7273, 0.8971] | Cluster 95% CI [0.7361, 0.8875]
+  PR-AUC              : 0.3773  Instance 95% CI [0.2383, 0.6031]
+  MCC                 : 0.1725  Instance 95% CI [-0.0572, 0.3833]
+  Cohen's Kappa       : 0.1603
+  ECE (calibrated)    : 0.0828
+
+Group-Aware Train CV (7-fold StratifiedGroupKFold, s3.5)
+  F1   mean +/- std   : 0.6190 +/- 0.2035
+  AUC  mean +/- std   : 0.8729 +/- 0.0985
+  MCC  mean +/- std   : 0.2661 +/- 0.4187
+
+Output Directory : C:\EXP004\output_merged_85\ml_manual_ablation18
+Runtime          : 214.2 seconds
+

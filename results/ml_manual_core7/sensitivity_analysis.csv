@@ -1,0 +1,5 @@
+Dimension,Condition,N_train,N_test,F1_macro,ROC_AUC,MCC
+FeatureSet,core7,165,150,0.5896,0.7992,0.1909
+FeatureSet,full21,165,150,0.5688,0.8102,0.1556
+FeatureSet,ablation18,165,150,0.6084,0.8022,0.2448
+LabelSource,LLM-Expert-HighConf,163,149,0.6081,0.7824,0.2345

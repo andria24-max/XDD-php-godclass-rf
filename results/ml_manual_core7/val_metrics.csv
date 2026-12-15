@@ -1,0 +1,2 @@
+Val_F1_macro_default050,Val_F1_macro_tuned,Val_Selected_Threshold,Val_ROC_AUC,Val_PR_AUC,Val_MCC_default050,Val_MCC_tuned
+0.6466,0.6565,0.55,0.8763,0.2837,0.2973,0.3149

@@ -1,0 +1,89 @@
+{
+  "timestamp": "2026-12-12T17:30:23.855895",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.15.2",
+  "label_mode": "rule-ablation",
+  "feature_set": "core7",
+  "random_state": 42,
+  "n_bootstrap": 1000,
+  "alpha_raw": 0.05,
+  "alpha_bonferroni": 0.0071428571428571435,
+  "leakage_controls": {
+    "owner_disjoint_splits": true,
+    "zero_project_overlap_verified": true,
+    "group_aware_cv": "StratifiedGroupKFold",
+    "threshold_selected_on_val_only": true,
+    "val_selected_threshold": 0.5
+  },
+  "dataset": {
+    "total_classes": 18746,
+    "god_classes": 96,
+    "projects_total": 75,
+    "split_counts": {
+      "train": {
+        "classes": 9567,
+        "god_classes": 60,
+        "projects": 34
+      },
+      "val": {
+        "classes": 5497,
+        "god_classes": 12,
+        "projects": 22
+      },
+      "test": {
+        "classes": 3682,
+        "god_classes": 24,
+        "projects": 19
+      }
+    },
+    "features": [
+      "WMC_PDepend",
+      "LCOM_PhpMetrics",
+      "CBO_PDepend",
+      "DIT_PDepend",
+      "NOC_PDepend",
+      "NOM_PDepend",
+      "LOC_PDepend"
+    ]
+  },
+  "best_hyperparameters": {
+    "rf__class_weight": null,
+    "rf__max_depth": null,
+    "rf__min_samples_leaf": 1,
+    "rf__n_estimators": 200
+  },
+  "test_metrics": {
+    "threshold_used": 0.5,
+    "f1_macro": 0.7567,
+    "f1_macro_default050": 0.7567,
+    "f1_95ci": [
+      0.6778,
+      0.8264
+    ],
+    "f1_cluster_95ci": [
+      0.6946,
+      0.8414
+    ],
+    "roc_auc": 0.9746,
+    "auc_95ci": [
+      0.9225,
+      0.9979
+    ],
+    "auc_cluster_95ci": [
+      0.9458,
+      0.9991
+    ],
+    "pr_auc": 0.6809,
+    "mcc": 0.5215,
+    "cohens_kappa": 0.5135,
+    "ece_uncal": 0.0056,
+    "ece_cal": 0.0028,
+    "confusion_matrix": {
+      "TP": 15,
+      "TN": 3639,
+      "FP": 19,
+      "FN": 9
+    }
+  },
+  "runtime_seconds": 302.0
+}

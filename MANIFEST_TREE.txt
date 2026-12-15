@@ -1,0 +1,269 @@
+﻿Folder PATH listing
+Volume serial number is 3A6C-5C3D
+C:.
+|   .gitignore
+|   MANIFEST_TREE.txt
+|   README.md
+|   requirements.txt
+|   SHA256SUMS.txt
+|   
++---code
+|       annotate_gold.py
+|       expert_rationalized_labeler.py
+|       expert_rationalized_labeler5.py
+|       prepare_merged_manifest_v3_3.py
+|       prepare_merged_manifest_v3_3_1.py
+|       reaudit_and_recover.py
+|       select_and_clone_repos-v1.2.py
+|       train_godclass_v3.py
+|       
++---data
+|       ck_features.csv
+|       ck_labels.csv
+|       
++---docs
+|       Full_Thesis_Report_ZeroLeakage_v3.3.1-v2.docx
+|       
++---logs
+|       train_ablation18_output.txt
+|       train_core7_output.txt
+|       train_full21_output.txt
+|       
+\---results
+    +---ml_manual_ablation18
+    |   |   calibration_reliability.png
+    |   |   confusion_matrix.png
+    |   |   cv_boxplots.png
+    |   |   cv_results.csv
+    |   |   feature_correlation.png
+    |   |   feature_distributions.png
+    |   |   feature_importance.csv
+    |   |   feature_importance.png
+    |   |   fp_fn_error_analysis.csv
+    |   |   godclass_rf_calibrated.joblib
+    |   |   godclass_rf_pipeline.joblib
+    |   |   gridsearch_results.csv
+    |   |   learning_curve.csv
+    |   |   learning_curve.png
+    |   |   mannwhitney_discriminability.csv
+    |   |   mcnemar_test.csv
+    |   |   per_project_f1.png
+    |   |   per_project_metrics.csv
+    |   |   pr_curve.png
+    |   |   reproducibility_manifest.json
+    |   |   roc_curve.png
+    |   |   sensitivity_analysis.csv
+    |   |   test_metrics.csv
+    |   |   threshold_analysis_val.csv
+    |   |   val_metrics.csv
+    |   |   
+    |   \---shap
+    |           shap_beeswarm.png
+    |           shap_dependence_lloc.png
+    |           shap_dependence_loc.png
+    |           shap_global_bar.png
+    |           shap_global_importance.csv
+    |           shap_interaction_matrix.png
+    |           shap_interaction_top_pair.png
+    |           waterfall_0000_inst13.png
+    |           waterfall_0001_inst18.png
+    |           waterfall_0002_inst52.png
+    |           waterfall_0003_inst72.png
+    |           waterfall_0004_inst76.png
+    |           waterfall_0005_inst92.png
+    |           waterfall_0006_inst99.png
+    |           waterfall_0007_inst106.png
+    |           waterfall_0008_inst135.png
+    |           waterfall_0009_inst140.png
+    |           waterfall_0010_inst148.png
+    |           
+    +---ml_manual_core7
+    |   |   calibration_reliability.png
+    |   |   confusion_matrix.png
+    |   |   cv_boxplots.png
+    |   |   cv_results.csv
+    |   |   feature_correlation.png
+    |   |   feature_distributions.png
+    |   |   feature_importance.csv
+    |   |   feature_importance.png
+    |   |   fp_fn_error_analysis.csv
+    |   |   godclass_rf_calibrated.joblib
+    |   |   godclass_rf_pipeline.joblib
+    |   |   gridsearch_results.csv
+    |   |   learning_curve.csv
+    |   |   learning_curve.png
+    |   |   mannwhitney_discriminability.csv
+    |   |   mcnemar_test.csv
+    |   |   per_project_f1.png
+    |   |   per_project_metrics.csv
+    |   |   pr_curve.png
+    |   |   reproducibility_manifest.json
+    |   |   roc_curve.png
+    |   |   sensitivity_analysis.csv
+    |   |   shap_beeswarm.png
+    |   |   shap_dependence_loc_pdepend.png
+    |   |   shap_dependence_wmc_pdepend.png
+    |   |   shap_global_bar.png
+    |   |   shap_global_importance.csv
+    |   |   shap_interaction_matrix.png
+    |   |   shap_interaction_top_pair.png
+    |   |   test_metrics.csv
+    |   |   threshold_analysis_val.csv
+    |   |   val_metrics.csv
+    |   |   waterfall_0000_inst13.png
+    |   |   waterfall_0001_inst18.png
+    |   |   waterfall_0002_inst50.png
+    |   |   waterfall_0003_inst52.png
+    |   |   waterfall_0004_inst64.png
+    |   |   waterfall_0005_inst72.png
+    |   |   waterfall_0006_inst76.png
+    |   |   waterfall_0007_inst92.png
+    |   |   waterfall_0008_inst97.png
+    |   |   waterfall_0009_inst106.png
+    |   |   waterfall_0010_inst135.png
+    |   |   waterfall_0011_inst140.png
+    |   |   waterfall_0012_inst143.png
+    |   |   waterfall_0013_inst148.png
+    |   |   
+    |   \---shap
+    |           shap_beeswarm.png
+    |           shap_dependence_loc_pdepend.png
+    |           shap_dependence_wmc_pdepend.png
+    |           shap_global_bar.png
+    |           shap_global_importance.csv
+    |           shap_interaction_matrix.png
+    |           shap_interaction_top_pair.png
+    |           waterfall_0000_inst13.png
+    |           waterfall_0001_inst18.png
+    |           waterfall_0002_inst50.png
+    |           waterfall_0003_inst52.png
+    |           waterfall_0004_inst64.png
+    |           waterfall_0005_inst72.png
+    |           waterfall_0006_inst76.png
+    |           waterfall_0007_inst92.png
+    |           waterfall_0008_inst97.png
+    |           waterfall_0009_inst106.png
+    |           waterfall_0010_inst135.png
+    |           waterfall_0011_inst140.png
+    |           waterfall_0012_inst143.png
+    |           waterfall_0013_inst148.png
+    |           
+    +---ml_manual_full21
+    |   |   calibration_reliability.png
+    |   |   confusion_matrix.png
+    |   |   cv_boxplots.png
+    |   |   cv_results.csv
+    |   |   feature_correlation.png
+    |   |   feature_distributions.png
+    |   |   feature_importance.csv
+    |   |   feature_importance.png
+    |   |   fp_fn_error_analysis.csv
+    |   |   godclass_rf_calibrated.joblib
+    |   |   godclass_rf_pipeline.joblib
+    |   |   gridsearch_results.csv
+    |   |   learning_curve.csv
+    |   |   learning_curve.png
+    |   |   mannwhitney_discriminability.csv
+    |   |   mcnemar_test.csv
+    |   |   per_project_f1.png
+    |   |   per_project_metrics.csv
+    |   |   pr_curve.png
+    |   |   reproducibility_manifest.json
+    |   |   roc_curve.png
+    |   |   sensitivity_analysis.csv
+    |   |   test_metrics.csv
+    |   |   threshold_analysis_val.csv
+    |   |   val_metrics.csv
+    |   |   
+    |   \---shap
+    |           shap_beeswarm.png
+    |           shap_dependence_lloc.png
+    |           shap_dependence_loc.png
+    |           shap_global_bar.png
+    |           shap_global_importance.csv
+    |           shap_interaction_matrix.png
+    |           shap_interaction_top_pair.png
+    |           waterfall_0000_inst13.png
+    |           waterfall_0001_inst18.png
+    |           waterfall_0002_inst52.png
+    |           waterfall_0003_inst64.png
+    |           waterfall_0004_inst72.png
+    |           waterfall_0005_inst76.png
+    |           waterfall_0006_inst92.png
+    |           waterfall_0007_inst99.png
+    |           waterfall_0008_inst106.png
+    |           waterfall_0009_inst135.png
+    |           waterfall_0010_inst140.png
+    |           waterfall_0011_inst143.png
+    |           waterfall_0012_inst148.png
+    |           
+    \---ml_rule-ablation_core7
+        |   calibration_reliability.png
+        |   confusion_matrix.png
+        |   cv_boxplots.png
+        |   cv_results.csv
+        |   feature_correlation.png
+        |   feature_distributions.png
+        |   feature_importance.csv
+        |   feature_importance.png
+        |   fp_fn_error_analysis.csv
+        |   godclass_rf_calibrated.joblib
+        |   godclass_rf_pipeline.joblib
+        |   gridsearch_results.csv
+        |   learning_curve.csv
+        |   learning_curve.png
+        |   mannwhitney_discriminability.csv
+        |   mcnemar_test.csv
+        |   per_project_f1.png
+        |   per_project_metrics.csv
+        |   pr_curve.png
+        |   reproducibility_manifest.json
+        |   roc_curve.png
+        |   sensitivity_analysis.csv
+        |   test_metrics.csv
+        |   threshold_analysis_val.csv
+        |   val_metrics.csv
+        |   
+        \---shap
+                shap_beeswarm.png
+                shap_dependence_loc_pdepend.png
+                shap_dependence_wmc_pdepend.png
+                shap_global_bar.png
+                shap_global_importance.csv
+                shap_interaction_matrix.png
+                shap_interaction_top_pair.png
+                waterfall_0000_inst95.png
+                waterfall_0001_inst98.png
+                waterfall_0002_inst354.png
+                waterfall_0003_inst374.png
+                waterfall_0004_inst463.png
+                waterfall_0005_inst467.png
+                waterfall_0006_inst586.png
+                waterfall_0007_inst792.png
+                waterfall_0008_inst794.png
+                waterfall_0009_inst1434.png
+                waterfall_0010_inst1656.png
+                waterfall_0011_inst1657.png
+                waterfall_0012_inst1864.png
+                waterfall_0013_inst2516.png
+                waterfall_0014_inst2517.png
+                waterfall_0015_inst2535.png
+                waterfall_0016_inst2582.png
+                waterfall_0017_inst2587.png
+                waterfall_0018_inst2591.png
+                waterfall_0019_inst2603.png
+                waterfall_0020_inst2641.png
+                waterfall_0021_inst2717.png
+                waterfall_0022_inst3411.png
+                waterfall_0023_inst3507.png
+                waterfall_0024_inst3509.png
+                waterfall_0025_inst3511.png
+                waterfall_0026_inst3552.png
+                waterfall_0027_inst3608.png
+                waterfall_0028_inst3647.png
+                waterfall_0029_inst3648.png
+                waterfall_0030_inst3654.png
+                waterfall_0031_inst3656.png
+                waterfall_0032_inst3662.png
+                waterfall_0033_inst3668.png
+                

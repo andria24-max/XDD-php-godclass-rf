@@ -1,0 +1,8 @@
+Feature,U_stat,p_value,significant_raw,significant_bonferroni,rank_biserial_r,cliffs_delta,effect_magnitude
+WMC_PDepend,567401.5,3.492581806632489e-40,True,True,-0.9894,0.9894,large
+LCOM_PhpMetrics,427948.0,2.340635801909075e-12,True,True,-0.5005,0.5005,large
+CBO_PDepend,510195.0,1.081525785306637e-26,True,True,-0.7888,0.7888,large
+DIT_PDepend,261958.5,0.24553864761600774,False,False,0.0815,-0.0815,negligible
+NOC_PDepend,325444.0,3.734688051855089e-06,True,True,-0.1411,0.1411,negligible
+NOM_PDepend,567022.5,1.3584441014912957e-40,True,True,-0.9881,0.9881,large
+LOC_PDepend,567608.0,4.9083733021317964e-40,True,True,-0.9901,0.9901,large
